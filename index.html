@@ -1,0 +1,660 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happie Hub | Luxury Coliving & PG in Hyderabad</title>
+    <!-- Load Inter Font (Body) and Varela Round (Logo/Headings) -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&family=Varela+Round&display=swap" rel="stylesheet">
+    
+    <!-- Defining the configuration globally on the window object before the CDN load for reliability -->
+    <script>
+        // Defining the Tailwind config object globally (window.tailwind) 
+        // to ensure it is picked up by the Tailwind CDN script without throwing a ReferenceError.
+        window.tailwind = {
+            config: {
+                theme: {
+                    extend: {
+                        colors: {
+                            'brand-primary': '#0E6A7F', /* Dark Teal/Happie text color */
+                            'brand-accent': '#00C49F', /* Vibrant Teal/Hub box color */
+                            'brand-yellow': '#FFD700', /* Smiley yellow (Gold Stars/Logo Accent) */
+                            'bg-light': '#f7fbfe', /* Very light, airy background (used for non-hero sections) */
+                        },
+                    }
+                }
+            }
+        };
+    </script>
+    <!-- Load Tailwind CSS (MUST be after the config script) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* Custom Styles for luxury feel and effects */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #f7fbfe;
+            /* Applying the blue background image/pattern globally */
+            background: linear-gradient(180deg, #D6F1FF 0%, #f7fbfe 100%); 
+            background-size: cover;
+            background-attachment: fixed;
+            background-position: center top;
+            min-height: 100vh; /* Ensure body covers the viewport height */
+        }
+
+        /* Override background for specific sections to use the light background */
+        #about, #amenities, #gallery, #location, footer {
+            background-color: #f7fbfe; 
+            background-image: none; 
+        }
+        #contact {
+            background-color: #0E6A7F; 
+            background-image: none;
+        }
+
+        /* Hover Effect (Minimal but effective) */
+        .btn-primary-hover {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        }
+        .btn-primary-hover:before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.3);
+            transform: skewX(-30deg);
+            transition: all 0.5s ease;
+        }
+        .btn-primary-hover:hover:before { left: 100%; }
+        .btn-primary-hover:hover {
+            transform: translateY(-2px) scale(1.01); /* Reduced lift */
+            box-shadow: 0 12px 25px rgba(14, 106, 127, 0.4);
+        }
+
+        /* Nav Blur Effect */
+        .navbar-blur {
+            transition: backdrop-filter 0.4s ease-out, background-color 0.4s ease-out;
+        }
+        .navbar-scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px); /* Reduced blur slightly */
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Typewriter Cursor */
+        .typewriter-cursor {
+            border-right: 2px solid #00C49F;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        @keyframes blink {
+            from, to { border-color: transparent }
+            50% { border-color: #00C49F }
+        }
+
+        /* Card Hover Effect: Enhanced layout robustness */
+        .card-hover-effect {
+            transition: transform 0.3s ease-out, box-shadow 0.3s ease-out;
+            /* Flex properties applied directly to ensure inner content justification */
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-start; 
+            min-height: 150px; /* Minimum height for consistency on smaller screens */
+        }
+        .card-hover-effect:hover {
+            transform: translateY(-5px); /* Reduced prominence */
+            box-shadow: 0 15px 30px rgba(0, 196, 159, 0.15);
+        }
+
+        /* Gallery Image Zoom */
+        .placeholder-image {
+            object-fit: cover;
+            width: 100%;
+            height: 100%;
+            transition: transform 0.7s ease-out; 
+        }
+        .placeholder-image-container {
+            overflow: hidden;
+            border-radius: 1rem; 
+        }
+        .placeholder-image-container:hover .placeholder-image {
+            transform: scale(1.05); /* Reduced zoom */
+        }
+
+        /* Logo Font */
+        .logo-font {
+            font-family: 'Varela Round', sans-serif;
+            letter-spacing: -1px;
+        }
+
+        /* HERO TEXT STYLES (Colors maintained per last request) */
+        #hero-section h1, #hero-section p, #hero-section span {
+            color: var(--brand-primary, #0E6A7F) !important; 
+            text-shadow: none; 
+        }
+        #hero-section .star-icon {
+            color: #FFD700 !important;
+            fill: #FFD700 !important;
+        }
+        #hero-section .text-brand-primary {
+            color: var(--brand-primary, #0E6A7F) !important; 
+        }
+
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- 1. Navigation Bar (Fixed with Blur Effect) -->
+    <header id="navbar" class="fixed w-full z-50 py-4 navbar-blur">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex justify-between items-center">
+            
+            <!-- RECREATED LOGO -->
+            <div class="flex flex-col items-start leading-none -space-y-1">
+                <div class="logo-container flex items-center space-x-2">
+                    <!-- Smiley Icon -->
+                    <span class="text-4xl text-brand-yellow">
+                        <svg class="w-8 h-8 md:w-10 md:h-10" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" fill="#FFD700"/>
+                            <path d="M16.5 14C16.5 14 15.5 16 12 16C8.5 16 7.5 14 7.5 14" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="9" r="1" fill="#000000"/>
+                            <circle cx="15" cy="9" r="1" fill="#000000"/>
+                        </svg>
+                    </span> 
+                    
+                    <!-- Primary Text: Happie Hub -->
+                    <div class="flex items-center text-3xl md:text-4xl font-extrabold logo-font">
+                        <span class="text-brand-primary">Happie</span>
+                        <!-- Hüb text is black -->
+                        <span class="bg-brand-accent text-black px-2 py-0.5 rounded-lg ml-1">Hüb</span> 
+                    </div>
+                </div>
+                <!-- Secondary Text -->
+                <p class="text-xs md:text-sm text-gray-700 font-semibold mt-1 pl-12 sm:pl-16">Luxury Coliving Space and PG</p>
+            </div>
+            
+            <!-- Desktop Navigation: Reduced space-x-8 to space-x-6 -->
+            <nav class="hidden md:flex space-x-6 text-lg font-medium">
+                <a href="#home" class="text-gray-700 hover:text-brand-primary transition duration-300">Home</a>
+                <a href="#about" class="text-gray-700 hover:text-brand-primary transition duration-300">About</a>
+                <a href="#amenities" class="text-gray-700 hover:text-brand-primary transition duration-300">Amenities</a>
+                <a href="#gallery" class="text-gray-700 hover:text-brand-primary transition duration-300">Gallery</a>
+                <a href="#location" class="text-gray-700 hover:text-brand-primary transition duration-300">Location</a>
+                <!-- "Book a Tour" nav button text is black -->
+                <a href="#contact" class="px-4 py-2 bg-brand-primary text-black rounded-full hover:bg-brand-accent transition duration-300 shadow-lg btn-primary-hover">Book a Tour</a>
+            </nav>
+
+            <!-- Mobile Menu Placeholder -->
+            <button class="md:hidden text-gray-700 hover:text-brand-primary">
+                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <!-- 2. Hero Section (Typewriter Effect) -->
+        <section id="home" class="relative pt-32 pb-24 min-h-screen flex items-center justify-center" id="hero-section">
+            <div class="max-w-5xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+                <!-- Content colors now changed to Dark Teal and brand-accent -->
+                <div class="flex items-center justify-center mb-4">
+                    <span class="text-xl font-semibold text-brand-primary mr-2">5.0</span>
+                    <!-- 5 Star Icons: Added 'star-icon' class for explicit styling -->
+                    <div class="flex">
+                        <svg class="w-5 h-5 star-icon fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.487 7.91l6.568-.955L10 1.5l2.945 5.455 6.568.955-4.758 4.635 1.123 6.545z"/></svg>
+                        <svg class="w-5 h-5 star-icon fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.487 7.91l6.568-.955L10 1.5l2.945 5.455 6.568.955-4.758 4.635 1.123 6.545z"/></svg>
+                        <svg class="w-5 h-5 star-icon fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.487 7.91l6.568-.955L10 1.5l2.945 5.455 6.568.955-4.758 4.635 1.123 6.545z"/></svg>
+                        <svg class="w-5 h-5 star-icon fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.487 7.91l6.568-.955L10 1.5l2.945 5.455 6.568.955-4.758 4.635 1.123 6.545z"/></svg>
+                        <svg class="w-5 h-5 star-icon fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.487 7.91l6.568-.955L10 1.5l2.945 5.455 6.568.955-4.758 4.635 1.123 6.545z"/></svg>
+                    </div>
+                    <span class="text-sm text-brand-primary/80 ml-2">(5.03 Google Reviews)</span>
+                </div>
+
+                <h1 class="text-6xl sm:text-7xl lg:text-8xl font-extrabold tracking-tighter mb-6 text-brand-primary">
+                    <span class="block">Your New Standard in</span>
+                    <span id="typewriter-text" class="block text-brand-accent min-h-[1.5em] lg:min-h-[1.5em]"></span>
+                </h1>
+
+                <p class="text-xl text-brand-primary/90 mb-10 max-w-2xl mx-auto">
+                    Experience the finest luxury coliving space in Kondapur, Hyderabad. More than a PG, it's a premium hub for young professionals and digital nomads.
+                </p>
+
+                <!-- "Explore Luxury Living" hero button text is black -->
+                <a href="#contact" class="inline-block px-10 py-4 bg-brand-primary text-black text-xl font-bold rounded-full hover:bg-brand-accent transition duration-300 shadow-2xl shadow-brand-primary/50 btn-primary-hover">
+                    Explore Luxury Living
+                </a>
+            </div>
+        </section>
+
+        <!-- 3. About Section (Detailed Info) -->
+        <section id="about" class="py-20 lg:py-32 bg-bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-4">The Happie Hub Difference</h2>
+                <p class="text-xl text-center text-gray-600 mb-16 max-w-3xl mx-auto">
+                    We redefine communal living with unparalleled luxury, convenience, and a thriving community atmosphere, far exceeding the standards of a typical backpacker hostel or PG.
+                </p>
+
+                <div class="grid md:grid-cols-3 gap-10">
+                    <!-- Feature 1: Design -->
+                    <div class="p-8 bg-white rounded-3xl shadow-xl border border-gray-100 card-hover-effect">
+                        <div class="text-brand-primary mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 21V5a2 2 0 00-2-2H7a2 2 0 00-2 2v16m14 0h-2m2 0h-2M5 21h2M5 21h2m0 0h10m0 0h2M10 10h4m-4 4h4m-4-8h4"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Impeccable Design</h3>
+                        <p class="text-gray-600">Every corner of Happie Hub is designed by award-winning architects. Expect spacious, modern, and beautifully lit rooms, custom furniture, and ergonomic workspaces built for productivity and relaxation. We use premium finishes and materials for a true luxury experience.</p>
+                    </div>
+                    
+                    <!-- Feature 2: Community -->
+                    <div class="p-8 bg-white rounded-3xl shadow-xl border border-gray-100 card-hover-effect">
+                        <div class="text-brand-primary mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 20h5v-2a3 3 0 00-5.356-1.857M17 20v-2m0 0a1.889 1.889 0 00-2.356-1.857M16 13a4 4 0 11-8 0 4 4 0 018 0zM5 20h9a1 1 0 001-1v-2a3 3 0 00-3-3H4a3 3 0 00-3 3v2a1 1 0 001 1z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Vibrant Networking</h3>
+                        <p class="text-gray-600">Connect with ambitious peers, entrepreneurs, and artists. We host weekly curated events, from skill-share workshops and professional meetups to relaxed movie nights, ensuring you not only live well but grow your professional and personal network.</p>
+                    </div>
+
+                    <!-- Feature 3: Service -->
+                    <div class="p-8 bg-white rounded-3xl shadow-xl border border-gray-100 card-hover-effect">
+                        <div class="text-brand-primary mb-4">
+                            <svg class="w-10 h-10" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <h3 class="text-2xl font-bold text-gray-900 mb-3">Hassle-Free Living</h3>
+                        <p class="text-gray-600">Enjoy true peace of mind. Our all-inclusive package covers high-speed internet, premium housekeeping, laundry service, and 24/7 on-site support. Focus on your work and life; we handle the logistics with a five-star service mentality.</p>
+                    </div>
+                </div>
+
+                <!-- Deep Dive Content Section, now refactored for simplicity and sectionalization -->
+                <div class="mt-20 pt-16 border-t border-gray-200">
+                    <h3 class="text-4xl font-extrabold text-center text-gray-900 mb-12">The Dual Pillars: Private & Communal Excellence</h3>
+                    
+                    <!-- Added space-y-8 to create vertical separation between the columns on mobile -->
+                    <!-- Used grid-flow-row-dense for potentially better equal height behavior on some browsers -->
+                    <div class="grid lg:grid-cols-2 gap-10 space-y-8 lg:space-y-0 grid-flow-row-dense"> 
+                        <!-- Private Spaces -->
+                        <div class="space-y-6">
+                            <h4 class="text-3xl font-bold text-brand-primary mb-6 text-center lg:text-left">1. Private Sanctuaries</h4>
+                            
+                            <!-- Feature Blocks utilize card-hover-effect for height/alignment -->
+                            <!-- Feature 1 -->
+                            <div class="p-6 bg-white rounded-xl shadow-lg card-hover-effect border-l-4 border-brand-accent">
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-8 h-8 text-brand-primary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path></svg>
+                                    <div>
+                                        <h5 class="text-xl font-semibold text-gray-900">Superior Comfort & Rest</h5>
+                                        <p class="text-gray-600">Generous sizing, orthopedic mattresses, blackout curtains, and dedicated private balconies for ultimate relaxation.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 2 -->
+                            <div class="p-6 bg-white rounded-xl shadow-lg card-hover-effect border-l-4 border-brand-accent">
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-8 h-8 text-brand-primary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-6.75-3.375"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
+                                    <div>
+                                        <h5 class="text-xl font-semibold text-gray-900">Tech-Enabled Workspace</h5>
+                                        <p class="text-gray-600">Personal workstations with high-speed ethernet and smart lighting controls for peak remote productivity.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 3 -->
+                            <div class="p-6 bg-white rounded-xl shadow-lg card-hover-effect border-l-4 border-brand-accent">
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-8 h-8 text-brand-primary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path></svg>
+                                    <div>
+                                        <h5 class="text-xl font-semibold text-gray-900">Premium Security & Hygiene</h5>
+                                        <p class="text-gray-600">Keyless entry, 24/7 CCTV, and hotel-standard bathrooms with rain showers and constant hot water.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Communal Ecosystem -->
+                        <div class="space-y-6">
+                            <h4 class="text-3xl font-bold text-brand-primary mb-6 text-center lg:text-left">2. Shared Ecosystems</h4>
+                            
+                            <!-- Feature 1 -->
+                            <div class="p-6 bg-white rounded-xl shadow-lg card-hover-effect border-l-4 border-brand-accent">
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-8 h-8 text-brand-primary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                                    <div>
+                                        <h5 class="text-xl font-semibold text-gray-900">Professional Co-working Hub</h5>
+                                        <p class="text-gray-600">A dedicated, quiet space with optimal setup for intense focus, meetings, and collaboration.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <!-- Feature 2 -->
+                            <div class="p-6 bg-white rounded-xl shadow-lg card-hover-effect border-l-4 border-brand-accent">
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-8 h-8 text-brand-primary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 10h4.764a2 2 0 011.789 2.894l-3.5 7A2 2 0 0115.263 21h-4.726a2 2 0 01-1.895-1.546L5 8h14V4a2 2 0 00-2-2H7a2 2 0 00-2 2v4h14v2z"></path></svg>
+                                    <div>
+                                        <h5 class="text-xl font-semibold text-gray-900">Social & Recreation Zones</h5>
+                                        <p class="text-gray-600">Dedicated recreation room with gaming consoles, pool table, and stylish lounges for casual socializing.</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Feature 3 -->
+                            <div class="p-6 bg-white rounded-xl shadow-lg card-hover-effect border-l-4 border-brand-accent">
+                                <div class="flex items-start space-x-4">
+                                    <svg class="w-8 h-8 text-brand-primary flex-shrink-0 mt-1" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                                    <div>
+                                        <h5 class="text-xl font-semibold text-gray-900">Rooftop & Gourmet Kitchen</h5>
+                                        <p class="text-gray-600">Stunning rooftop for sunset views and a chef-ready communal kitchen with modern appliances.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. Amenities Section -->
+        <section id="amenities" class="py-20 lg:py-32 bg-bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-16">Unmatched Amenities Portfolio</h2>
+
+                <div class="grid grid-cols-2 md:grid-cols-4 gap-8 lg:gap-12">
+                    <!-- Amenity 1 -->
+                    <div class="text-center p-6 bg-white rounded-xl shadow-md card-hover-effect">
+                        <div class="text-brand-primary mb-3 mx-auto w-12 h-12 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 01-9 9m9-9a9 9 0 00-9-9m9 9H3m9 9a9 9 0 01-9-9m9 9c1.657 0 3-4.03 3-9s-1.343-9-3-9m0 18c-1.657 0-3-4.03-3-9s1.343-9 3-9m-9 9h6"></path></svg>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">1000 Mbps WiFi</p>
+                        <p class="text-sm text-gray-500">Dedicated Leased Line</p>
+                    </div>
+                    <!-- Amenity 2 -->
+                    <div class="text-center p-6 bg-white rounded-xl shadow-md card-hover-effect">
+                        <div class="text-brand-primary mb-3 mx-auto w-12 h-12 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"></path></svg>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">Full Power Backup</p>
+                        <p class="text-sm text-gray-500">Uninterrupted Operations</p>
+                    </div>
+                    <!-- Amenity 3 -->
+                    <div class="text-center p-6 bg-white rounded-xl shadow-md card-hover-effect">
+                        <div class="text-brand-primary mb-3 mx-auto w-12 h-12 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"></path></svg>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">Professional Laundry</p>
+                        <p class="text-sm text-gray-500">On-site Services</p>
+                    </div>
+                    <!-- Amenity 4 -->
+                    <div class="text-center p-6 bg-white rounded-xl shadow-md card-hover-effect">
+                        <div class="text-brand-primary mb-3 mx-auto w-12 h-12 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8c1.657 0 3 2.239 3 5s-1.343 5-3 5m0-10v10m0-10v10m0-10v10m-3-13a3 3 0 00-3 3v7a3 3 0 003 3h4a3 3 0 003-3v-7a3 3 0 00-3-3h-4z"></path></svg>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">Dedicated Coworking</p>
+                        <p class="text-sm text-gray-500">Ergonomic, Silent Zones</p>
+                    </div>
+                    <!-- Amenity 5 -->
+                    <div class="text-center p-6 bg-white rounded-xl shadow-md card-hover-effect">
+                        <div class="text-brand-primary mb-3 mx-auto w-12 h-12 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12"></path></svg>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">24/7 Security</p>
+                        <p class="text-sm text-gray-500">Smart Locks & CCTV</p>
+                    </div>
+                    <!-- Amenity 6 -->
+                    <div class="text-center p-6 bg-white rounded-xl shadow-md card-hover-effect">
+                        <div class="text-brand-primary mb-3 mx-auto w-12 h-12 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">Personalized Meals</p>
+                        <p class="text-sm text-gray-500">Gourmet Chef On Demand</p>
+                    </div>
+                    <!-- Amenity 7 -->
+                    <div class="text-center p-6 bg-white rounded-xl shadow-md card-hover-effect">
+                        <div class="text-brand-primary mb-3 mx-auto w-12 h-12 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">Rooftop Lounge</p>
+                        <p class="text-sm text-gray-500">Skyline Views & Chill</p>
+                    </div>
+                    <!-- Amenity 8 -->
+                    <div class="text-center p-6 bg-white rounded-xl shadow-md card-hover-effect">
+                        <div class="text-brand-primary mb-3 mx-auto w-12 h-12 flex items-center justify-center">
+                            <svg class="w-8 h-8" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.247m0-13C13.168 5.477 14.754 5 16.5 5s3.332.477 4.5 1.253v13C19.832 18.477 18.246 18 16.5 18s-3.332.477-4.5 1.247"></path></svg>
+                        </div>
+                        <p class="text-lg font-semibold text-gray-900">Digital Library</p>
+                        <p class="text-sm text-gray-500">Resource & Study Zone</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <!-- 5. Gallery Section (6 Pictures) -->
+        <section id="gallery" class="py-20 lg:py-32 bg-bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-16">See Your Future Home</h2>
+
+                <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                    <!-- Image 1: Co-working space -->
+                    <div class="col-span-2 lg:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="https://placehold.co/800x600/1e88e5/ffffff?text=Co-working+Lounge" alt="Modern co-working lounge" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e88e5/ffffff?text=Co-working+Lounge';" loading="lazy">
+                    </div>
+                    <!-- Image 2: Private Room -->
+                    <div class="rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="https://placehold.co/600x800/00bcd4/ffffff?text=Luxury+Bedroom" alt="A well-lit luxury bedroom" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/00bcd4/ffffff?text=Luxury+Bedroom';" loading="lazy">
+                    </div>
+                    <!-- Image 3: Kitchen -->
+                    <div class="rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="https://placehold.co/600x450/4dd0e1/ffffff?text=Gourmet+Kitchen" alt="Modern gourmet community kitchen" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x450/4dd0e1/ffffff?text=Gourmet+Kitchen';" loading="lazy">
+                    </div>
+                    <!-- Image 4: Recreation Area -->
+                    <div class="rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="https://placehold.co/600x800/03a9f4/ffffff?text=Recreation+Zone" alt="Recreation zone with games" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/03a9f4/ffffff?text=Recreation+Zone';" loading="lazy">
+                    </div>
+                    <!-- Image 5: Rooftop View -->
+                    <div class="col-span-2 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[16/9] lg:aspect-[4/3]">
+                        <img src="https://placehold.co/1200x675/00796b/ffffff?text=Rooftop+View" alt="Sunset view from the rooftop terrace" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/1200x675/00796b/ffffff?text=Rooftop+View';" loading="lazy">
+                    </div>
+                    <!-- Image 6: Entrance -->
+                    <div class="rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="https://placehold.co/600x800/29b6f6/ffffff?text=Grand+Entrance" alt="The welcoming entrance lobby" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/29b6f6/ffffff?text=Grand+Entrance';" loading="lazy">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. Location/Map Section -->
+        <!-- Reduced top/bottom padding to tighten up spacing -->
+        <section id="location" class="py-16 lg:py-24 bg-bg-light">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-6">Our Prime Location</h2>
+                <p class="text-xl text-center text-gray-600 mb-12 max-w-3xl mx-auto">
+                    Perfectly situated in the heart of Kondapur, Hyderabad, providing easy access to IT hubs, dining, and entertainment.
+                </p>
+
+                <div class="bg-gray-100 rounded-3xl shadow-2xl overflow-hidden p-6 md:p-12">
+                    <h3 class="text-2xl font-bold text-gray-900 mb-4">Happie Hub Coliving</h3>
+                    <p class="text-gray-600 mb-6">
+                        <span class="font-semibold">Address:</span> SY. 78-93, Raja, PT. 395, Park Avenue Colony, Raja Rajeshwara Nagar, Kondapur, Serilingampalle (M), Hyderabad, Telangana 500084
+                    </p>
+
+                    <!-- Google Maps Appearance: Functional Embed -->
+                    <div class="h-96 w-full rounded-2xl overflow-hidden border-4 border-brand-accent/50 shadow-xl">
+                        <iframe
+                            width="100%"
+                            height="100%"
+                            frameborder="0" style="border:0"
+                            allowfullscreen
+                            referrerpolicy="no-referrer-when-downgrade"
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15223.778848419794!2d78.36199468710892!3d17.447558661706686!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bc910a3014a6e87%3A0x277494f420e6c518!2sKondapur%2C%20Hyderabad%2C%20Telangana!5e0!3m2!1sen!2sin!4v1704287950965!5m2!1sen!2sin"
+                            aria-label="Google Map for Happie Hub Luxury Coliving Space and Pg"
+                        ></iframe>
+                    </div>
+
+                    <div class="mt-8 text-center">
+                        <a href="https://maps.app.goo.gl/t5e5XjSg8UeC19t19" target="_blank" class="inline-block px-8 py-3 bg-brand-primary text-black font-semibold rounded-full hover:bg-brand-accent transition duration-300 btn-primary-hover">
+                            Get Directions
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. Contact/Call to Action Section -->
+        <!-- Reduced top/bottom padding to tighten up spacing -->
+        <section id="contact" class="py-16 lg:py-24 bg-brand-primary text-white">
+            <div class="max-w-4xl mx-auto text-center px-4 sm:px-6 lg:px-8">
+                <h2 class="text-4xl font-extrabold mb-4">Ready to Upgrade Your Life?</h2>
+                <p class="text-xl opacity-90 mb-10">
+                    Stop settling for less. Book a private tour today and see why Happie Hub is the ultimate coliving experience in Hyderabad.
+                </p>
+                
+                <form id="contact-form" class="bg-white p-8 rounded-2xl shadow-2xl max-w-lg mx-auto">
+                    <input type="text" placeholder="Your Name" class="w-full p-4 mb-4 border border-gray-300 rounded-lg text-gray-800 focus:ring-brand-primary focus:border-brand-primary" required>
+                    <input type="email" placeholder="Your Email Address" class="w-full p-4 mb-4 border border-gray-300 rounded-lg text-gray-800 focus:ring-brand-primary focus:border-brand-primary" required>
+                    <input type="tel" placeholder="Phone Number" class="w-full p-4 mb-6 border border-gray-300 rounded-lg text-gray-800 focus:ring-brand-primary focus:border-brand-primary" required>
+                    <button type="submit" class="w-full p-4 bg-brand-primary text-white text-lg font-bold rounded-lg shadow-xl hover:bg-brand-accent transition duration-300 btn-primary-hover">
+                        Request Tour & Pricing
+                    </button>
+                    <div id="message-box" class="mt-4 text-sm text-gray-700 hidden"></div>
+                </form>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- 8. Footer -->
+    <footer class="bg-gray-900 text-white py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+            <!-- Footer Logo -->
+            <div class="flex flex-col items-center justify-center leading-none -space-y-1 mb-4">
+                <div class="logo-container flex items-center space-x-2">
+                    <span class="text-4xl text-brand-yellow">
+                        <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <circle cx="12" cy="12" r="10" fill="#FFD700"/>
+                            <path d="M16.5 14C16.5 14 15.5 16 12 16C8.5 16 7.5 14 7.5 14" stroke="#000000" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                            <circle cx="9" cy="9" r="1" fill="#000000"/>
+                            <circle cx="15" cy="9" r="1" fill="#000000"/>
+                        </svg>
+                    </span> 
+                    <div class="flex items-center text-3xl font-extrabold logo-font">
+                        <span class="text-brand-primary">Happie</span>
+                        <span class="bg-brand-accent text-white px-2 py-0.5 rounded-lg ml-1">Hüb</span> 
+                    </div>
+                </div>
+                <p class="text-xs text-gray-400 font-semibold mt-1 pl-12">Luxury Coliving Space and PG</p>
+            </div>
+            
+            <div class="flex justify-center space-x-6 text-sm">
+                <a href="#about" class="text-gray-300 hover:text-brand-accent transition">About Us</a>
+                <a href="#amenities" class="text-gray-300 hover:text-brand-accent transition">Amenities</a>
+                <a href="#location" class="text-gray-300 hover:text-brand-accent transition">Find Us</a>
+                <a href="mailto:info@happiehub.com" class="text-gray-300 hover:text-brand-accent transition">Contact</a>
+            </div>
+
+            <p class="mt-10 text-xs text-gray-500">&copy; 2025 Happie Hub. All rights reserved. Designed for professional presentation.</p>
+        </div>
+    </footer>
+
+
+    <script>
+        // --- JavaScript Implementation ---
+
+        // 1. Navbar Blur Effect on Scroll
+        const navbar = document.getElementById('navbar');
+        window.addEventListener('scroll', () => {
+            if (window.scrollY > 50) {
+                navbar.classList.add('navbar-scrolled');
+            } else {
+                navbar.classList.remove('navbar-scrolled');
+            }
+        });
+
+        // 2. Typewriter Effect
+        document.addEventListener('DOMContentLoaded', () => {
+            const typewriterElement = document.getElementById('typewriter-text');
+            const phrases = [
+                "Luxury Coliving.", 
+                "Premium Community.", 
+                "Productive Hub."
+            ];
+            let phraseIndex = 0;
+            let charIndex = 0;
+            let isDeleting = false;
+            // Slightly reduced speeds for a smoother flow
+            const typingSpeed = 90;
+            const deletingSpeed = 40;
+            const delayBetweenPhrases = 1300; 
+
+            function typeWriter() {
+                const currentPhrase = phrases[phraseIndex];
+
+                if (isDeleting) {
+                    // Deleting phase
+                    typewriterElement.textContent = currentPhrase.substring(0, charIndex--);
+                    typewriterElement.classList.add('typewriter-cursor');
+                    
+                    if (charIndex < 0) {
+                        isDeleting = false;
+                        phraseIndex = (phraseIndex + 1) % phrases.length;
+                        setTimeout(typeWriter, typingSpeed * 2); // Pause before next phrase starts
+                    } else {
+                        setTimeout(typeWriter, deletingSpeed);
+                    }
+                } else {
+                    // Typing phase
+                    typewriterElement.textContent = currentPhrase.substring(0, charIndex++);
+                    typewriterElement.classList.add('typewriter-cursor');
+
+                    if (charIndex > currentPhrase.length) {
+                        typewriterElement.classList.remove('typewriter-cursor');
+                        isDeleting = true;
+                        setTimeout(typeWriter, delayBetweenPhrases); // Pause at end of word
+                    } else {
+                        setTimeout(typeWriter, typingSpeed);
+                    }
+                }
+            }
+
+            // Start the effect
+            typeWriter();
+        });
+
+        // 3. Simple Contact Form Handling (Replacing alert() with a Message Box)
+        const contactForm = document.getElementById('contact-form');
+        const messageBox = document.getElementById('message-box');
+
+        contactForm.addEventListener('submit', function(event) {
+            event.preventDefault();
+            
+            // Basic validation
+            const name = this.elements[0].value;
+            const email = this.elements[1].value;
+            const phone = this.elements[2].value;
+
+            if (name && email && phone) {
+                // In a real app, this is where you'd send data to a server.
+                console.log('Form Submitted:', { name, email, phone });
+
+                messageBox.textContent = `Thank you, ${name}! Your tour request has been sent. We will contact you at ${phone} shortly to confirm the details.`;
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-green-100', 'text-green-800', 'p-3', 'rounded-lg');
+                
+                // Clear the form fields after successful submission
+                this.reset();
+
+                // Hide message after a few seconds
+                setTimeout(() => {
+                    messageBox.classList.add('hidden');
+                    messageBox.classList.remove('bg-green-100', 'text-green-800', 'p-3', 'rounded-lg');
+                }, 7000);
+
+            } else {
+                messageBox.textContent = "Please fill in all required fields.";
+                messageBox.classList.remove('hidden');
+                messageBox.classList.add('bg-red-100', 'text-red-800', 'p-3', 'rounded-lg');
+            }
+        });
+        
+    </script>
+</body>
+</html>

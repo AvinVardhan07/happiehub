@@ -2,6 +2,7 @@
 <html lang="en" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
+    <!-- CRITICAL: Ensure viewports are properly handled for all devices -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Happie Hub | Luxury Coliving & PG in Hyderabad</title>
     <!-- Load Inter Font (Body) and Varela Round (Logo/Headings) -->
@@ -52,32 +53,27 @@
             background-image: none;
         }
 
-        /* Hover Effect (Minimal but effective) */
-        .btn-primary-hover {
-            position: relative;
-            overflow: hidden;
-            transition: all 0.4s cubic-bezier(0.25, 0.8, 0.25, 1);
+        /* Simplified Button Hover Style - Base class for clean transitions */
+        .btn-clean-transition {
+            /* Optimized for smooth button feedback transitions */
+            transition: background-color 0.25s ease-in-out, box-shadow 0.25s ease-in-out, transform 0.25s ease-in-out, border-color 0.25s ease-in-out;
         }
-        .btn-primary-hover:before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: -100%;
-            width: 100%;
-            height: 100%;
-            background: rgba(255, 255, 255, 0.3);
-            transform: skewX(-30deg);
-            transition: all 0.5s ease;
-        }
-        .btn-primary-hover:hover:before { left: 100%; }
-        .btn-primary-hover:hover {
-            transform: translateY(-2px) scale(1.01); /* Reduced lift */
-            box-shadow: 0 12px 25px rgba(14, 106, 127, 0.4);
+        
+        /* Nav Button Specific Style (Outline to Fill) - Hover: subtle highlight and lift */
+        .btn-nav-outline:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
         }
 
+        /* Main CTA Button Specific Style (Fill to Accent Fill) - Hover: slight darken and lift */
+        .btn-main-fill:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 15px rgba(0, 0, 0, 0.25);
+        }
+        
         /* Nav Blur Effect */
         .navbar-blur {
-            transition: backdrop-filter 0.4s ease-out, background-color 0.4s ease-out;
+            transition: backdrop-filter 0.4s ease-out, background-color 0.4s ease-out, box-shadow 0.4s ease-out;
         }
         .navbar-scrolled {
             background-color: rgba(255, 255, 255, 0.98);
@@ -136,6 +132,7 @@
             color: var(--brand-primary, #0E6A7F) !important; 
             text-shadow: none; 
         }
+        /* Overridden specifically to ensure stars are gold regardless of parent text color */
         #hero-section .star-icon {
             color: #FFD700 !important;
             fill: #FFD700 !important;
@@ -176,23 +173,52 @@
                 <p class="text-xs md:text-sm text-gray-700 font-semibold mt-1 pl-12 sm:pl-16">Luxury Coliving Space and PG</p>
             </div>
             
-            <!-- Desktop Navigation: Reduced space-x-8 to space-x-6 -->
-            <nav class="hidden md:flex space-x-6 text-lg font-medium">
-                <a href="#home" class="text-gray-700 hover:text-brand-primary transition duration-300">Home</a>
-                <a href="#about" class="text-gray-700 hover:text-brand-primary transition duration-300">About</a>
-                <a href="#amenities" class="text-gray-700 hover:text-brand-primary transition duration-300">Amenities</a>
-                <a href="#gallery" class="text-gray-700 hover:text-brand-primary transition duration-300">Gallery</a>
-                <a href="#location" class="text-gray-700 hover:text-brand-primary transition duration-300">Location</a>
-                <!-- "Book a Tour" nav button text is black -->
-                <a href="#contact" class="px-4 py-2 bg-brand-primary text-black rounded-full hover:bg-brand-accent transition duration-300 shadow-lg btn-primary-hover">Book a Tour</a>
+            <!-- Desktop Navigation: Menu links moved to the left, CTA separated to the right for balance -->
+            <nav class="hidden md:flex items-center space-x-8 text-lg font-medium">
+                <!-- Links grouped and separated -->
+                <div class="flex space-x-6">
+                    <a href="#home" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300">Home</a>
+                    <a href="#about" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300">About</a>
+                    <a href="#amenities" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300">Amenities</a>
+                    <a href="#gallery" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300">Gallery</a>
+                    <a href="#location" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300">Location</a>
+                </div>
+                
+                <!-- CTA Button (Outline style: Black text always, font-medium) -->
+                <a href="#contact" class="px-5 py-2.5 bg-white text-black border-2 border-brand-primary rounded-full font-medium shadow-md 
+                    hover:bg-brand-accent hover:border-brand-accent
+                    btn-clean-transition btn-nav-outline">
+                    Book a Tour
+                </a>
             </nav>
 
-            <!-- Mobile Menu Placeholder -->
-            <button class="md:hidden text-gray-700 hover:text-brand-primary">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+            <!-- Mobile Menu Button -->
+            <button id="mobile-menu-button" class="md:hidden text-gray-700 hover:text-brand-primary transition duration-300 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-brand-accent">
+                <svg class="w-7 h-7" id="menu-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16m-7 6h7"></path></svg>
+                <svg class="w-7 h-7 hidden" id="close-icon" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path></svg>
             </button>
         </div>
     </header>
+
+    <!-- Mobile Menu Drawer (Off-canvas drop-down for mobile) -->
+    <!-- translate-x-full keeps it off screen right; transition-transform makes it slide in/out -->
+    <div id="mobile-menu" class="md:hidden fixed top-20 right-4 w-11/12 max-w-sm bg-white p-6 rounded-2xl shadow-2xl z-40 transform translate-x-full transition-transform duration-300 ease-in-out border-t-8 border-brand-accent">
+        <nav class="flex flex-col space-y-4 text-lg font-medium">
+            <!-- Navigation links (updated order) -->
+            <a href="#home" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300 p-3 rounded-xl" onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Home</a>
+            <a href="#about" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300 p-3 rounded-xl" onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">About</a>
+            <a href="#amenities" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300 p-3 rounded-xl" onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Amenities</a>
+            <a href="#gallery" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300 p-3 rounded-xl" onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Gallery</a>
+            <a href="#location" class="text-gray-700 hover:text-brand-primary hover:font-semibold transition duration-300 p-3 rounded-xl" onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">Location</a>
+            
+            <!-- Mobile CTA Button (Solid fill: Black text always, font-medium) -->
+            <a href="#contact" class="mt-4 px-4 py-3 bg-brand-accent text-black text-center font-medium rounded-xl shadow-lg 
+                hover:bg-brand-accent/80 
+                btn-clean-transition btn-main-fill" onclick="document.getElementById('mobile-menu').classList.add('translate-x-full')">
+                Book a Tour
+            </a>
+        </nav>
+    </div>
 
     <main>
         <!-- 2. Hero Section (Typewriter Effect) -->
@@ -201,8 +227,8 @@
                 <!-- Content colors now changed to Dark Teal and brand-accent -->
                 <div class="flex items-center justify-center mb-4">
                     <span class="text-xl font-semibold text-brand-primary mr-2">5.0</span>
-                    <!-- 5 Star Icons: Added 'star-icon' class for explicit styling -->
-                    <div class="flex">
+                    <!-- 5 Star Icons: ADDED text-brand-yellow to ensure gold color -->
+                    <div class="flex text-brand-yellow">
                         <svg class="w-5 h-5 star-icon fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.487 7.91l6.568-.955L10 1.5l2.945 5.455 6.568.955-4.758 4.635 1.123 6.545z"/></svg>
                         <svg class="w-5 h-5 star-icon fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.487 7.91l6.568-.955L10 1.5l2.945 5.455 6.568.955-4.758 4.635 1.123 6.545z"/></svg>
                         <svg class="w-5 h-5 star-icon fill-current" viewBox="0 0 20 20"><path d="M10 15l-5.878 3.09 1.123-6.545L.487 7.91l6.568-.955L10 1.5l2.945 5.455 6.568.955-4.758 4.635 1.123 6.545z"/></svg>
@@ -221,8 +247,10 @@
                     Experience the finest luxury coliving space in Kondapur, Hyderabad. More than a PG, it's a premium hub for young professionals and digital nomads.
                 </p>
 
-                <!-- "Explore Luxury Living" hero button text is black -->
-                <a href="#contact" class="inline-block px-10 py-4 bg-brand-primary text-black text-xl font-bold rounded-full hover:bg-brand-accent transition duration-300 shadow-2xl shadow-brand-primary/50 btn-primary-hover">
+                <!-- Hero button: Accent default (for black text), Subtle darken on hover (Clean Hover added) -->
+                <a href="#contact" class="inline-block px-10 py-4 bg-brand-accent text-black text-xl font-medium rounded-full shadow-2xl shadow-brand-accent/50 
+                    hover:bg-brand-accent/80 
+                    btn-clean-transition btn-main-fill">
                     Explore Luxury Living
                 </a>
             </div>
@@ -432,30 +460,39 @@
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-16">See Your Future Home</h2>
 
+                <!-- Layout Fixed: All images now align perfectly in a 2x3 grid on large screens. -->
                 <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-                    <!-- Image 1: Co-working space -->
+                    
+                    <!-- Image 1: Co-working space (Wide on mobile, Standard/Square on desktop) -->
                     <div class="col-span-2 lg:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
-                        <img src="https://placehold.co/800x600/1e88e5/ffffff?text=Co-working+Lounge" alt="Modern co-working lounge" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e88e5/ffffff?text=Co-working+Lounge';" loading="lazy">
+                        <img src="img1.jpeg" alt="Modern co-working lounge" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e88e5/ffffff?text=Co-working+Lounge';" loading="lazy">
                     </div>
-                    <!-- Image 2: Private Room -->
-                    <div class="rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
-                        <img src="https://placehold.co/600x800/00bcd4/ffffff?text=Luxury+Bedroom" alt="A well-lit luxury bedroom" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/00bcd4/ffffff?text=Luxury+Bedroom';" loading="lazy">
+                    
+                    <!-- Image 2: Private Room (Standard/Square) -->
+                    <div class="col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="img2.jpeg" alt="A well-lit luxury bedroom" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/00bcd4/ffffff?text=Luxury+Bedroom';" loading="lazy">
                     </div>
-                    <!-- Image 3: Kitchen -->
-                    <div class="rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
-                        <img src="https://placehold.co/600x450/4dd0e1/ffffff?text=Gourmet+Kitchen" alt="Modern gourmet community kitchen" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x450/4dd0e1/ffffff?text=Gourmet+Kitchen';" loading="lazy">
+                    
+                    <!-- Image 3: Kitchen (Standard/Square) -->
+                    <div class="col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="img3.jpeg" alt="Modern gourmet community kitchen" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x450/4dd0e1/ffffff?text=Gourmet+Kitchen';" loading="lazy">
                     </div>
-                    <!-- Image 4: Recreation Area -->
-                    <div class="rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
-                        <img src="https://placehold.co/600x800/03a9f4/ffffff?text=Recreation+Zone" alt="Recreation zone with games" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/03a9f4/ffffff?text=Recreation+Zone';" loading="lazy">
+                    
+                    <!-- Image 4: Recreation Area (Standard/Square) -->
+                    <div class="col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="img4.jpeg" alt="Recreation zone with games" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/03a9f4/ffffff?text=Recreation+Zone';" loading="lazy">
                     </div>
-                    <!-- Image 5: Rooftop View -->
-                    <div class="col-span-2 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[16/9] lg:aspect-[4/3]">
-                        <img src="https://placehold.co/1200x675/00796b/ffffff?text=Rooftop+View" alt="Sunset view from the rooftop terrace" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/1200x675/00796b/ffffff?text=Rooftop+View';" loading="lazy">
+                    
+                    <!-- Image 5: Rooftop View (Wide on mobile, Standard/Square on desktop) -->
+                    <!-- Changed to col-span-1 on lg to align in the 3-column grid -->
+                    <div class="col-span-2 lg:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="img5.jpeg" alt="Sunset view from the rooftop terrace" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/1200x675/00796b/ffffff?text=Rooftop+View';" loading="lazy">
                     </div>
-                    <!-- Image 6: Entrance -->
-                    <div class="rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
-                        <img src="https://placehold.co/600x800/29b6f6/ffffff?text=Grand+Entrance" alt="The welcoming entrance lobby" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/29b6f6/ffffff?text=Grand+Entrance';" loading="lazy">
+                    
+                    <!-- Image 6: Entrance (Standard/Square) -->
+                    <!-- Changed to col-span-1 on lg and added aspect-[4/3] for mobile visual appeal -->
+                    <div class="col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                        <img src="img6.jpeg" alt="The welcoming entrance lobby" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/29b6f6/ffffff?text=Grand+Entrance';" loading="lazy">
                     </div>
                 </div>
             </div>
@@ -490,7 +527,10 @@
                     </div>
 
                     <div class="mt-8 text-center">
-                        <a href="https://maps.app.goo.gl/t5e5XjSg8UeC19t19" target="_blank" class="inline-block px-8 py-3 bg-brand-primary text-black font-semibold rounded-full hover:bg-brand-accent transition duration-300 btn-primary-hover">
+                        <!-- Location button: Accent default (for black text), Subtle darken on hover (Clean Hover added) -->
+                        <a href="https://maps.app.goo.gl/t5e5XjSg8UeC19t19" target="_blank" class="inline-block px-8 py-3 bg-brand-accent text-black font-medium rounded-full shadow-lg 
+                            hover:bg-brand-accent/80 
+                            btn-clean-transition btn-main-fill">
                             Get Directions
                         </a>
                     </div>
@@ -511,7 +551,10 @@
                     <input type="text" placeholder="Your Name" class="w-full p-4 mb-4 border border-gray-300 rounded-lg text-gray-800 focus:ring-brand-primary focus:border-brand-primary" required>
                     <input type="email" placeholder="Your Email Address" class="w-full p-4 mb-4 border border-gray-300 rounded-lg text-gray-800 focus:ring-brand-primary focus:border-brand-primary" required>
                     <input type="tel" placeholder="Phone Number" class="w-full p-4 mb-6 border border-gray-300 rounded-lg text-gray-800 focus:ring-brand-primary focus:border-brand-primary" required>
-                    <button type="submit" class="w-full p-4 bg-brand-primary text-white text-lg font-bold rounded-lg shadow-xl hover:bg-brand-accent transition duration-300 btn-primary-hover">
+                    <!-- Contact form button: Accent default (for black text), Subtle darken on hover (Clean Hover added) -->
+                    <button type="submit" class="w-full p-4 bg-brand-accent text-black text-lg font-medium rounded-lg shadow-xl 
+                        hover:bg-brand-accent/80 
+                        btn-clean-transition btn-main-fill">
                         Request Tour & Pricing
                     </button>
                     <div id="message-box" class="mt-4 text-sm text-gray-700 hidden"></div>
@@ -568,8 +611,23 @@
                 navbar.classList.remove('navbar-scrolled');
             }
         });
+        
+        // 2. Mobile Menu Toggle
+        const mobileMenuButton = document.getElementById('mobile-menu-button');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const closeIcon = document.getElementById('close-icon');
 
-        // 2. Typewriter Effect
+        mobileMenuButton.addEventListener('click', () => {
+            // Toggle the visibility and slide effect
+            mobileMenu.classList.toggle('translate-x-full');
+            // Toggle the icon
+            menuIcon.classList.toggle('hidden');
+            closeIcon.classList.toggle('hidden');
+        });
+
+
+        // 3. Typewriter Effect
         document.addEventListener('DOMContentLoaded', () => {
             const typewriterElement = document.getElementById('typewriter-text');
             const phrases = [
@@ -619,7 +677,7 @@
             typeWriter();
         });
 
-        // 3. Simple Contact Form Handling (Replacing alert() with a Message Box)
+        // 4. Simple Contact Form Handling (Replacing alert() with a Message Box)
         const contactForm = document.getElementById('contact-form');
         const messageBox = document.getElementById('message-box');
 

@@ -455,43 +455,41 @@
             </div>
         </section>
         
-        <!-- 5. Gallery Section (6 Pictures) -->
+        <!-- 5. Gallery Section (6 Pictures) - FIXED RESPONSIVENESS -->
         <section id="gallery" class="py-20 lg:py-32 bg-bg-light">
             <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
                 <h2 class="text-4xl font-extrabold text-center text-gray-900 mb-16">See Your Future Home</h2>
 
-                <!-- Layout Fixed: All images now align perfectly in a 2x3 grid on large screens. -->
+                <!-- Layout Fixed: On mobile (sm), this is a 2-column grid. On desktop (lg), it's a 3-column grid. -->
                 <div class="grid grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
                     
-                    <!-- Image 1: Co-working space (Wide on mobile, Standard/Square on desktop) -->
-                    <div class="col-span-2 lg:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                    <!-- Image 1: Co-working space (col-span-1 on all screen sizes) -->
+                    <div class="col-span-2 sm:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
                         <img src="img1.jpeg" alt="Modern co-working lounge" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/800x600/1e88e5/ffffff?text=Co-working+Lounge';" loading="lazy">
                     </div>
                     
-                    <!-- Image 2: Private Room (Standard/Square) -->
-                    <div class="col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                    <!-- Image 2: Private Room (col-span-1 on all screen sizes) -->
+                    <div class="col-span-2 sm:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
                         <img src="img2.jpeg" alt="A well-lit luxury bedroom" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/00bcd4/ffffff?text=Luxury+Bedroom';" loading="lazy">
                     </div>
                     
-                    <!-- Image 3: Kitchen (Standard/Square) -->
-                    <div class="col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                    <!-- Image 3: Kitchen (col-span-1 on all screen sizes) -->
+                    <div class="col-span-2 lg:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
                         <img src="img3.jpeg" alt="Modern gourmet community kitchen" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x450/4dd0e1/ffffff?text=Gourmet+Kitchen';" loading="lazy">
                     </div>
                     
-                    <!-- Image 4: Recreation Area (Standard/Square) -->
-                    <div class="col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                    <!-- Image 4: Recreation Area (col-span-1 on all screen sizes) -->
+                    <div class="col-span-2 sm:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
                         <img src="img4.jpeg" alt="Recreation zone with games" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/03a9f4/ffffff?text=Recreation+Zone';" loading="lazy">
                     </div>
                     
-                    <!-- Image 5: Rooftop View (Wide on mobile, Standard/Square on desktop) -->
-                    <!-- Changed to col-span-1 on lg to align in the 3-column grid -->
-                    <div class="col-span-2 lg:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                    <!-- Image 5: Rooftop View (col-span-1 on all screen sizes) -->
+                    <div class="col-span-2 sm:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
                         <img src="img5.jpeg" alt="Sunset view from the rooftop terrace" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/1200x675/00796b/ffffff?text=Rooftop+View';" loading="lazy">
                     </div>
                     
-                    <!-- Image 6: Entrance (Standard/Square) -->
-                    <!-- Changed to col-span-1 on lg and added aspect-[4/3] for mobile visual appeal -->
-                    <div class="col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
+                    <!-- Image 6: Entrance (col-span-1 on all screen sizes) -->
+                    <div class="col-span-2 lg:col-span-1 rounded-2xl overflow-hidden shadow-2xl placeholder-image-container aspect-[4/3] lg:aspect-square">
                         <img src="img6.jpeg" alt="The welcoming entrance lobby" class="placeholder-image" onerror="this.onerror=null;this.src='https://placehold.co/600x800/29b6f6/ffffff?text=Grand+Entrance';" loading="lazy">
                     </div>
                 </div>
